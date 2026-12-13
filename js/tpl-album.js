@@ -572,17 +572,20 @@ async function searchOnlineSongs(query){
   }
 
   // 1. iTunes JSONP（纯静态页直接可用，不受 CORS 限制）
-  try {
-    const json = await jsonpRequest(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=8&country=CN`);
-    const list = (json && json.results || []).map(r => ({
-      title: r.trackName || r.collectionName || q,
-      artist: r.artistName || 'Unknown',
-      album: r.collectionName || '',
-      coverUrl: (r.artworkUrl100 || '').replace(/\/\d+x\d+bb\./, '/600x600bb.'),
-      coverThumb: r.artworkUrl100 || ''
-    })).filter(x => x.coverUrl);
-    if (list.length) return list;
-  } catch(e){}
+  // 注意：country=CN 在 iTunes Search API 实测返回 0 条，必须用 HK/TW/US 才有结果
+  for (const region of ['HK', 'TW', 'US']) {
+    try {
+      const json = await jsonpRequest(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=8&country=${region}`);
+      const list = (json && json.results || []).map(r => ({
+        title: r.trackName || r.collectionName || q,
+        artist: r.artistName || 'Unknown',
+        album: r.collectionName || '',
+        coverUrl: (r.artworkUrl100 || '').replace(/\/\d+x\d+bb\./, '/600x600bb.'),
+        coverThumb: r.artworkUrl100 || ''
+      })).filter(x => x.coverUrl);
+      if (list.length) return list;
+    } catch(e){}
+  }
 
   // 2. Deezer JSONP 备用（国内多数网络也可直连）
   try {
@@ -615,9 +618,7 @@ async function loadCoverToCanvas(coverUrl){
   const isHttp = window.location.protocol.startsWith('http');
   const attempts = isHttp
     ? [
-        { url: `/api/img?url=${encodeURIComponent(coverUrl)}`, cors: true, clean: true },
         { url: coverUrl, cors: true, clean: true },
-        { url: `https://corsproxy.io/?${encodeURIComponent(coverUrl)}`, cors: true, clean: true },
         { url: coverUrl, cors: false, clean: false }
       ]
     : [
