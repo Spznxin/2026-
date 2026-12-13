@@ -1,0 +1,23 @@
+{
+  "name": "year-end-2026-studio",
+  "version": "1.0.0",
+  "description": "2026 年终总结工坊 — 零依赖纯前端 3D 爆款年终视频与海报生成工具（无限套娃 / 剧终鸣谢 / 单句时代 / 四季书签 / 年度专辑时刻）",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "keywords": [
+    "year-end-recap",
+    "video-editor",
+    "canvas",
+    "web-audio",
+    "mediarecorder",
+    "droste",
+    "album-shelf",
+    "2026"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

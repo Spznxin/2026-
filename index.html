@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>2026 年终总结工坊 · 爆款卡点与影像模板合集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="inappBanner hidden" id="inappBanner">
+  <span class="ibTag" id="ibAppTag">内置浏览器</span>
+  <div class="ibText">当前为 App 内置浏览器，视频导出可能被拦截：请点击右上角 <b>···</b> 选择「<b>在默认浏览器（Safari / Chrome）中打开</b>」</div>
+  <button class="ibCopy" id="btnIbCopy">复制链接</button>
+  <button class="ibClose" id="btnIbClose" title="关闭提示">×</button>
+</div>
+
+<header class="topbar">
+  <button class="backbtn hidden" id="btnBack">‹ 3D 大厅</button>
+  <div class="brand" id="brandHome" title="返回模板大厅">
+    <span class="dot"></span>
+    <h1>2026 年终总结工坊</h1>
+    <span class="ver">7 大爆款模板</span>
+  </div>
+  <nav class="navPills" id="navPills">
+    <button class="navPill active" data-route="home">3D 大厅</button>
+    <button class="navPill" data-route="droste">无限套娃</button>
+    <button class="navPill" data-route="credits">剧终鸣谢</button>
+    <button class="navPill" data-route="singlechar">单句时代</button>
+    <button class="navPill" data-route="bookmark">四季书签</button>
+    <button class="navPill" data-route="album">专辑时刻</button>
+    <button class="navPill" data-route="collage">碎片拼贴</button>
+    <button class="navPill" data-route="calendar">月度日历</button>
+  </nav>
+  <div class="spring"></div>
+  <div class="topinfo" id="topinfo"></div>
+  <button class="sharebtn" id="btnCopyShare">复制工具链接</button>
+</header>
+
+<!-- ================= 首页：Ponpon-Mania 风格 3D 弧面弹簧轮播大厅 ================= -->
+<main class="view active" id="viewHome">
+  <div class="arcBgLayer" id="arcBgLayer" aria-hidden="true"></div>
+  <div class="bg3dGrid" aria-hidden="true"></div>
+
+  <!-- 顶部极简标题与操作提示 -->
+  <div class="arcHeader">
+    <div class="arcTitleWrap">
+      <div class="arcEyebrow"><i></i>2026 YEAR-END 3D STUDIO · 纯浏览器本地渲染 · 30fps 音画导出</div>
+      <h2>把一整年的高光瞬间，转成你的<span> 2026 立体年鉴</span></h2>
+    </div>
+    <div class="arcHeaderRight">
+      <span class="arcGestureTip">🖱 滚轮 / 左右拖拽沿 3D 弧线切换</span>
+      <button class="arcModeToggle" id="btnToggleGrid">网格总览</button>
+    </div>
+  </div>
+
+  <!-- 3D 弧面弹簧轮播主舞台 -->
+  <section class="arcStage" id="arcStage">
+    <button class="arcNavBtn prev" id="btnArcPrev" aria-label="上一个模板">‹</button>
+    <div class="arcTrack" id="arcTrack">
+      <!-- 7 张沿 3D 弧线排列的动态封面卡 -->
+      <div class="arcCard" data-idx="0" data-tpl="droste">
+        <div class="arcCardInner">
+          <canvas id="homeCvDroste" width="540" height="540"></canvas>
+          <span class="arcCardNum">01</span>
+          <span class="arcCardPill">8fps 顿挫 · 120 BPM</span>
+          <div class="arcCardLabel"><b>无限套娃</b><span>定格顿挫卡点</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="1" data-tpl="credits">
+        <div class="arcCardInner">
+          <canvas id="homeCvCredits" width="540" height="540"></canvas>
+          <span class="arcCardNum">02</span>
+          <span class="arcCardPill">2026 穿越 · 电影片尾</span>
+          <div class="arcCardLabel"><b>2026 剧终剪辑</b><span>影院滚动鸣谢</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="2" data-tpl="singlechar">
+        <div class="arcCardInner">
+          <canvas id="homeCvSingleChar" width="540" height="540"></canvas>
+          <span class="arcCardNum">03</span>
+          <span class="arcCardPill">智能配单字 · 免费商用字</span>
+          <div class="arcCardLabel"><b>单句时代</b><span>单字视觉卡点</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="3" data-tpl="bookmark">
+        <div class="arcCardInner">
+          <canvas id="homeCvBookmark" width="540" height="540"></canvas>
+          <span class="arcCardNum">04</span>
+          <span class="arcCardPill">2 序页 + 12 月 3D 翻页</span>
+          <div class="arcCardLabel"><b>四季书签</b><span>手账翻页年鉴</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="4" data-tpl="album">
+        <div class="arcCardInner">
+          <canvas id="homeCvAlbum" width="540" height="540"></canvas>
+          <span class="arcCardNum">05</span>
+          <span class="arcCardPill">搜歌配封面 · 3D 唱片架</span>
+          <div class="arcCardLabel"><b>2026 专辑时刻</b><span>年度磁带 / CD 墙</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="5" data-tpl="collage">
+        <div class="arcCardInner">
+          <canvas id="homeCvCollage" width="540" height="540"></canvas>
+          <span class="arcCardNum">06</span>
+          <span class="arcCardPill">视频抽帧 · 2×3 极简拼贴</span>
+          <div class="arcCardLabel"><b>2026 碎片拼贴</b><span>抽帧定格手账动画</span></div>
+        </div>
+      </div>
+
+      <div class="arcCard" data-idx="6" data-tpl="calendar">
+        <div class="arcCardInner">
+          <canvas id="homeCvCalendar" width="540" height="540"></canvas>
+          <span class="arcCardNum">07</span>
+          <span class="arcCardPill">NEW · IG 照片月度日历</span>
+          <div class="arcCardLabel"><b>月度照片日历</b><span>OCTOBER 卡点日历墙</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="arcNavBtn next" id="btnArcNext" aria-label="下一个模板">›</button>
+  </section>
+
+  <!-- 底部当前居中模板详情与操作栏 -->
+  <section class="arcDock" id="arcDock">
+    <div class="arcDockInfo">
+      <div class="arcDockMeta">
+        <span class="arcDockIdx" id="arcDockIdx">05 / 06</span>
+        <span class="arcDockTag" id="arcDockTag">搜歌自动配封面 · 3D 唱片架</span>
+      </div>
+      <h3 id="arcDockTitle">2026 专辑时刻 · 年度唱片架</h3>
+      <p id="arcDockDesc">搜歌名或传本地歌曲自动匹配官方高清专辑封面与主题色，切换 3D 磁带 / CD / 黑胶排版，点击专辑弹出光盘播放回忆视频。</p>
+    </div>
+    <div class="arcDockRight">
+      <div class="arcDots" id="arcDots"></div>
+      <div class="arcDockBtns">
+        <button class="bigbtn" id="btnArcEnter">进入创作台</button>
+        <button class="secbtn" id="btnArcDemo">载入演示体验</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 备用平铺网格总览模式（点右上角「网格总览」可随时切换） -->
+  <div class="homeGridOverlay hidden" id="homeGridOverlay">
+    <div class="homeGridList" id="homeGridList"></div>
+  </div>
+</main>
+
+<!-- ================= 7 大模板工作台容器 ================= -->
+<div class="view studioView" id="viewDroste"></div>
+<div class="view studioView" id="viewCredits"></div>
+<div class="view studioView" id="viewSingleChar"></div>
+<div class="view studioView" id="viewBookmark"></div>
+<div class="view studioView" id="viewAlbum"></div>
+<div class="view studioView" id="viewCollage"></div>
+<div class="view studioView" id="viewCalendar"></div>
+
+<!-- 通用导出结果弹窗 -->
+<div class="resmask hidden" id="resMask">
+  <div class="rescard">
+    <h3 id="resTitle">视频已生成（30fps 稳定封装）</h3>
+    <video id="resV" controls playsinline loop></video>
+    <img id="resImg" class="hidden" alt="导出图片预览">
+    <div class="resrow">
+      <a class="accent" id="resDl" download>保存到相册 / 下载</a>
+      <button class="mini" id="resClose">完成</button>
+    </div>
+    <div class="wxTip hidden" id="wxTip">
+      检测到你正在微信内置浏览器中打开：若无法直接保存视频，请点右上角 <b>···</b> 选择「在浏览器打开」（Safari / Chrome）即可顺利保存。
+    </div>
+    <div class="tip" id="resTip"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="mediahost" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
+
+<script src="js/core.js"></script>
+<script src="js/demo-assets.js"></script>
+<script src="js/tpl-droste.js"></script>
+<script src="js/tpl-credits.js"></script>
+<script src="js/tpl-singlechar.js"></script>
+<script src="js/tpl-bookmark.js"></script>
+<script src="js/tpl-album.js"></script>
+<script src="js/tpl-collage.js"></script>
+<script src="js/tpl-calendar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
